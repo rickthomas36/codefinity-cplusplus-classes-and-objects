@@ -1,0 +1,28 @@
+#include <iostream>
+
+class Product {
+public:
+    float price;
+    float discount;
+
+    float getFinalPrice();
+};
+
+float Product::getFinalPrice() {
+    // 1) If discount > 50%, cap it:
+    if (discount > 50) {
+        discount = 50;
+}
+    // 2) Compute and return the final price:
+    return price - (price * discount / 100);
+}
+
+int main() {
+    Product item;
+    item.price = 100.0f;
+    item.discount = 60.0f;
+
+    std::cout << "Final price: $" << item.getFinalPrice() << std::endl;
+
+    return 0;
+}
